@@ -324,14 +324,18 @@ else ifeq ($(platform), gcw0)
 
 # SF2000
 else ifeq ($(platform), sf2000)
-   TARGET := $(TARGET_NAME)_libretro_$(platform).a
+   TARGET := $(TARGET_NAME)_libretro_$(platform).so
    MIPS:=/opt/mips32-mti-elf/2019.09-03-2/bin/mips-mti-elf-
    CC = $(MIPS)gcc
    AR = $(MIPS)ar
-   CFLAGS = -EL -march=mips32 -mtune=mips32 -msoft-float -G0 -mno-abicalls -fno-pic
+
+   fpic := -fPIC
+   SHARED := -shared -Wl,--version-script=link.T -Wl,-no-undefined
+
+   CFLAGS = -EL -march=mips32 -mtune=mips32 -msoft-float -G0 $(fpic)
    CFLAGS += -ffast-math -fomit-frame-pointer -ffunction-sections -fdata-sections 
    CFLAGS += -DSF2000 -DDISABLE_ERROR_LOGGING
-   STATIC_LINKING = 1
+   STATIC_LINKING = 0
 
 # MIYOO
 else ifeq ($(platform), miyoo)

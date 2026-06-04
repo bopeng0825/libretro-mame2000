@@ -324,7 +324,7 @@ else ifeq ($(platform), gcw0)
 
 # SF2000
 else ifeq ($(platform), sf2000)
-   TARGET := $(TARGET_NAME)_libretro_$(platform).so
+   TARGET := $(TARGET_NAME)_libretro.so
    MIPS:=/opt/mips32-mti-elf/2019.09-03-2/bin/mips-mti-elf-
    CC = $(MIPS)gcc
    AR = $(MIPS)ar

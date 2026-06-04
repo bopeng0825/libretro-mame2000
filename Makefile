@@ -330,7 +330,7 @@ else ifeq ($(platform), sf2000)
    AR = $(MIPS)ar
 
    fpic := -fPIC
-   SHARED := -shared -Wl,--version-script=link.T -Wl,-no-undefined
+   SHARED := -shared --version-script=link.T -no-undefined
 
    CFLAGS = -EL -march=mips32 -mtune=mips32 -msoft-float -G0 $(fpic)
    CFLAGS += -ffast-math -fomit-frame-pointer -ffunction-sections -fdata-sections 
